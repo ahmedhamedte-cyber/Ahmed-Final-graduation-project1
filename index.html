@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Hamed | Cybersecurity Leadership Journey</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #7c3aed; /* Vibrant Purple */
+            --accent: #a78bfa;
+            --bg: #ffffff;
+            --text: #1e1b4b;
+            --glass: rgba(255, 255, 255, 0.8);
+            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --text: #f8fafc;
+            --glass: rgba(30, 41, 59, 0.7);
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            transition: background 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; width: 100%; padding: 1.5rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+        }
+        .nav-logo { height: 60px; transition: transform 0.3s; }
+        .nav-logo:hover { transform: scale(1.1); }
+        .theme-toggle {
+            background: var(--primary); color: white; border: none;
+            padding: 10px 20px; border-radius: 30px; cursor: pointer; font-weight: 600;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; position: relative;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; overflow: hidden;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('assets/defence.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .program-header { max-width: 800px; width: 90%; margin-bottom: 30px; filter: drop-shadow(0 0 15px var(--primary)); }
+        .hero-quote {
+            font-family: 'Orbitron', sans-serif; font-size: 2.2rem; color: #fff;
+            max-width: 900px; padding: 20px; text-shadow: 0 0 20px rgba(124, 58, 237, 0.8);
+        }
+
+        /* --- JOURNEY SECTION (BEFORE/AFTER) --- */
+        .section-padding { padding: 100px 10%; }
+        .section-title { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; margin-bottom: 50px; color: var(--primary); text-align: center;}
+        
+        .journey-container { display: flex; gap: 40px; }
+        .journey-box {
+            flex: 1; padding: 40px; border-radius: 20px;
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid rgba(124, 58, 237, 0.3); box-shadow: var(--card-shadow);
+        }
+        .journey-box h3 { color: var(--primary); margin-bottom: 20px; font-size: 1.8rem; }
+        .journey-box p { font-size: 1.1rem; line-height: 1.8; }
+
+        /* --- LEARNING STATION --- */
+        .skills-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; margin-top: 40px; }
+        .skill-item { margin-bottom: 25px; }
+        .skill-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
+        .progress-bg { background: rgba(124, 58, 237, 0.1); height: 12px; border-radius: 10px; overflow: hidden; }
+        .progress-fill { background: linear-gradient(90deg, var(--primary), var(--accent)); height: 100%; width: 0; }
+        
+        .hobby-card { 
+            display: flex; align-items: center; gap: 15px; margin-bottom: 15px; 
+            padding: 15px; border-radius: 15px; background: var(--glass);
+        }
+
+        /* --- TERMINAL --- */
+        .terminal-window {
+            background: #1e1e1e; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4); border: 1px solid #333;
+        }
+        .terminal-header { background: #333; padding: 10px 20px; display: flex; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .terminal-body { padding: 30px; font-family: 'Courier New', monospace; color: #4ade80; font-size: 1.1rem; line-height: 1.6; }
+
+        /* --- ACHIEVEMENT GRID --- */
+        .achievement-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;
+        }
+        .achievement-card {
+            background: var(--glass); padding: 25px; border-radius: 15px;
+            text-align: center; font-weight: 700; border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.3s ease;
+        }
+        .achievement-card:hover { 
+            background: var(--primary); color: white; transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(124, 58, 237, 0.4);
+        }
+
+        /* --- FOOTER / ACCESS --- */
+        .footer { text-align: center; background: var(--glass); padding: 60px; border-top: 2px solid var(--primary); }
+        .profile-img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 5px solid var(--primary); margin-bottom: 20px; }
+        .qr-img { width: 180px; margin-top: 20px; border-radius: 10px; transition: transform 0.3s; }
+        .qr-img:hover { transform: scale(1.1); }
+
+        @media (max-width: 900px) {
+            .journey-container, .skills-grid { flex-direction: column; grid-template-columns: 1fr; }
+            .hero-quote { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <nav>
+        <img src="assets/logo.png" alt="Cyber Logo" class="nav-logo">
+        <button class="theme-toggle" id="themeBtn">🌓 Toggle Mode</button>
+    </nav>
+
+    <header class="hero">
+        <img src="assets/programname.png" alt="Program" class="program-header" id="heroTitle">
+        <h1 class="hero-quote" id="heroQuote">“Awareness of cyber threats is the key to preventing cybersecurity attacks”</h1>
+    </header>
+
+    <section class="section-padding">
+        <h2 class="section-title">Professional Journey</h2>
+        <div class="journey-container">
+            <div class="journey-box reveal-left">
+                <h3>Before (The Foundation)</h3>
+                <p>I started my journey in computer science in 2004 as a fresh graduate, driven by curiosity and a strong interest in understanding how systems work and how they can be protected. At the time, cybersecurity was still an emerging field, and my focus was on learning the fundamentals, gaining hands-on experience, and building a strong technical foundation through continuous learning and real-world challenges.</p>
+            </div>
+            <div class="journey-box reveal-right" style="border-top: 5px solid var(--primary);">
+                <h3>After (The Leadership)</h3>
+                <p>Today, with more than 18 years of experience in cybersecurity, I serve as a Unit Manager, leading teams and overseeing security operations, risk management, and strategic initiatives. My role has evolved from hands-on technical execution to guiding people, shaping security strategies, and ensuring that cybersecurity enables the business rather than blocks it. This journey reflects continuous growth, adaptability, and leadership.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: rgba(124, 58, 237, 0.05);">
+        <h2 class="section-title">Learning Station</h2>
+        <div class="skills-grid">
+            <div class="journey-box">
+                <h3>Professional Skills</h3>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Presentation Skills</span><span>95%</span></div>
+                    <div class="progress-bg"><div class="progress-fill" data-width="95%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Highly Organized & Self-Motivated</span><span>98%</span></div>
+                    <div class="progress-bg"><div class="progress-fill" data-width="98%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Multitasking & Independent Work</span><span>90%</span></div>
+                    <div class="progress-bg"><div class="progress-fill" data-width="90%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Performance Under Pressure</span><span>100%</span></div>
+                    <div class="progress-bg"><div class="progress-fill" data-width="100%"></div></div>
+                </div>
+            </div>
+            <div>
+                <h3 style="margin-bottom: 20px;">Hobbies & Balance</h3>
+                <div class="hobby-card"> <i data-lucide="waves"></i> <div><strong>Fishing</strong> (Patience & Focus)</div> </div>
+                <div class="hobby-card"> <i data-lucide="trophy"></i> <div><strong>Football</strong> (Teamwork & Energy)</div> </div>
+                <div class="hobby-card"> <i data-lucide="anchor"></i> <div><strong>Swimming</strong> (Endurance & Balance)</div> </div>
+                <div class="hobby-card"> <i data-lucide="zap"></i> <div><strong>Kung Fu</strong> (Discipline & Strength)</div> </div>
+                <div class="hobby-card"> <i data-lucide="layout-grid"></i> <div><strong>Chess</strong> (Strategy & Decisions)</div> </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title">Application Terminal</h2>
+        <div class="terminal-window reveal-up">
+            <div class="terminal-header">
+                <div class="dot" style="background:#ff5f56"></div>
+                <div class="dot" style="background:#ffbd2e"></div>
+                <div class="dot" style="background:#27c93f"></div>
+                <span style="color:#999; font-size: 12px; margin-left: 10px;">favorite_project.exe</span>
+            </div>
+            <div class="terminal-body">
+                <p style="color: #999;">// MISSION HISTORY</p>
+                <p><strong style="color: #a78bfa;">Before:</strong> At the beginning of my career, my involvement with applications was primarily technical, focusing on identifying vulnerabilities and ensuring basic security controls were in place.</p>
+                <br>
+                <p><strong style="color: #a78bfa;">After:</strong> Today, my favorite and most impactful projects are the applications I assess, secure, and help harden to ensure they are fully protected and reliable before serving the country. My work includes risk evaluation, security architecture review, compliance alignment, and ensuring trust in critical national digital services.</p>
+                <p>_</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: rgba(124, 58, 237, 0.05);">
+        <h2 class="section-title">Achievement Station</h2>
+        <div class="achievement-grid">
+            <div class="achievement-card">LDP 13 – Leadership</div>
+            <div class="achievement-card">CND – Network Defense</div>
+            <div class="achievement-card">IBDL – Business License</div>
+            <div class="achievement-card">CISA – Courseware</div>
+            <div class="achievement-card">Cloud Computing Fundamentals</div>
+            <div class="achievement-card">TTT – Train the Trainer</div>
+            <div class="achievement-card">CEH v11 – Ethical Hacker</div>
+            <div class="achievement-card">Web Penetration Testing (WPTP)</div>
+            <div class="achievement-card">Containerization & Kubernetes</div>
+            <div class="achievement-card">Mobile Telecom Overview</div>
+            <div class="achievement-card">Certified SOC Analyst v1</div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <img src="assets/face2.png" alt="Ahmed Hamed" class="profile-img reveal-up">
+        <h2 style="font-size: 2rem; margin-bottom: 10px;">Ahmed Hamed</h2>
+        <p>Cybersecurity Unit Manager | 18+ Years Experience</p>
+        <br>
+        <img src="assets/linkedingQR.jfif" alt="LinkedIn QR" class="qr-img">
+        <p style="margin-top: 15px; font-weight: bold; color: var(--primary);">CONNECT WITH ME</p>
+    </footer>
+
+    <script src="src/script.js"></script>
+</body>
+</html>
